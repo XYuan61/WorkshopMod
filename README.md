@@ -70,7 +70,7 @@ foreach ($v in 'v1.3.15','v1.4.5','v1.4.6','v1.4.7','v1.4.8','v1.5.7') {
 
 ## 想参与开发
 
-读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。共创玩法（衍生、子 Mod、融合请求）见 [`CO-CREATION.md`](CO-CREATION.md)。
 
 ## 仓库里的二进制文件
 
@@ -98,6 +98,6 @@ foreach ($v in 'v1.3.15','v1.4.5','v1.4.6','v1.4.7','v1.4.8','v1.5.7') {
 
 | 项 | 内容 |
 |---|---|
-| 作者 | 巴旦尼亚费奥纳总冠军（xyuan61） |
+| 作者 | 巴旦尼亚费奥纳总冠军（xyuan61）、小轩、小烬、小辕、小汐 |
 | 当前版本 | v1.1.1 |
 | 许可 | MIT |
