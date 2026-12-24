@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Prefab>
+  <Constants>
+    <Constant Name="Panel.Width" Value="1280" />
+    <Constant Name="Panel.Height" Value="800" />
+    <Constant Name="Left.Width" Value="730" />
+    <Constant Name="Right.Width" Value="414" />
+  </Constants>
+  <Window>
+    <Widget Id="WorkshopModCaravanConfigRoot" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
+      <Children>
+        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#000000FF" AlphaFactor="0.65" />
+        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!Panel.Width" SuggestedHeight="!Panel.Height" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Children>
+            <ImageWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="StdAssets\Popup\canvas" />
+            <TextureWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" DoNotAcceptEvents="true" TextureProviderName="WorkshopModCaravanPanelBackgroundProvider" />
+
+            <!-- 顶栏 -->
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="46" MarginTop="18" Brush.FontSize="32" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="工坊护卫 · 雇佣兵配置" />
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="24" MarginTop="64" Brush.FontSize="15" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#CBB99AFF" Text="@SubtitleText" />
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="26" MarginTop="90" Brush.FontSize="16" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F0C060FF" Text="@SummaryText" />
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="2" MarginTop="120" MarginLeft="58" MarginRight="58" Sprite="BlankWhiteSquare_9" Color="#C8A45CFF" AlphaFactor="0.55" />
+            <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="40" SuggestedHeight="40" HorizontalAlignment="Right" VerticalAlignment="Top" MarginTop="22" MarginRight="30" Command.Click="ExecuteClose" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+              <Children>
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="X" />
+              </Children>
+            </ButtonWidget>
+
+            <!-- ==================== 左栏：已编入编制 ==================== -->
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!Left.Width" SuggestedHeight="566" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="58" MarginTop="140" Sprite="BlankWhiteSquare_9" Color="#120E0BFF" AlphaFactor="0.72">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="28" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="22" MarginTop="16" Brush.FontSize="20" Brush.TextVerticalAlignment="Center" Brush.FontColor="#EBD5A3FF" Text="已编入编制" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="300" SuggestedHeight="24" HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="22" MarginTop="18" Brush.FontSize="14" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Brush.FontColor="#C9B489FF" Text="@LeftTotalText" />
+
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="18" MarginRight="18" MarginTop="56" MarginBottom="66" Sprite="scrollable_field_9">
+                  <Children>
+                    <ScrollablePanel Id="LeftScroll" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="6" ClipRect="LeftClipRect" InnerPanel="LeftClipRect\LeftList" AutoHideScrollBars="true" MouseScrollAxis="Vertical" VerticalScrollbar="..\MSBarL">
+                      <Children>
+                        <Widget Id="LeftClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true" MarginLeft="8" MarginRight="8" MarginTop="6" MarginBottom="6">
+                          <Children>
+                            <NavigatableListPanel Id="LeftList" DataSource="{SelectedRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                              <ItemTemplate>
+                                <ButtonWidget DoNotPassEventsToChildren="false" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="80" MarginTop="3" MarginBottom="3" Brush="WorkshopMod.Row" IsSelected="@IsSelected" Command.Click="ExecuteSelect">
+                                  <Children>
+                                    <TextureWidget DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="38" SuggestedHeight="38" HorizontalAlignment="Left" VerticalAlignment="Center" MarginLeft="14" TextureProviderName="@IconProviderName" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="310" SuggestedHeight="26" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="64" MarginTop="12" Brush.FontSize="18" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F7E7C1FF" Text="@NameText" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="22" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="64" MarginTop="42" Brush.FontSize="13" Brush.TextVerticalAlignment="Center" Brush.FontColor="#A99676FF" Text="@TierText" />
+                                    <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="32" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="14" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                                      <Children>
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="70" Brush.FontSize="18" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@CountText" />
+                                        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="30" SuggestedHeight="30" MarginLeft="8" Command.Click="ExecuteDecrease" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                                          <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F0D18BFF" Text="−" /></Children>
+                                        </ButtonWidget>
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="66" SuggestedHeight="30" Brush.FontSize="17" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@PercentText" />
+                                        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="30" SuggestedHeight="30" Command.Click="ExecuteIncrease" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                                          <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F0D18BFF" Text="+" /></Children>
+                                        </ButtonWidget>
+                                      </Children>
+                                    </ListPanel>
+                                  </Children>
+                                </ButtonWidget>
+                              </ItemTemplate>
+                            </NavigatableListPanel>
+                          </Children>
+                        </Widget>
+                      </Children>
+                    </ScrollablePanel>
+                    <ScrollbarWidget Id="MSBarL" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="4" MarginTop="8" MarginBottom="8" AlignmentAxis="Vertical" Handle="MSBarLHandle">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="3" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" AlphaFactor="0.2" Color="#5a4033FF" />
+                        <ImageWidget Id="MSBarLHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="10" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                      </Children>
+                    </ScrollbarWidget>
+                  </Children>
+                </Widget>
+
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="686" SuggestedHeight="46" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="22" MarginBottom="14" Brush.FontSize="13" Brush.TextVerticalAlignment="Center" Brush.FontColor="#B8A47EFF" Text="@LeftBottomText" />
+              </Children>
+            </Widget>
+
+            <!-- ==================== 右栏：可用雇佣兵 ==================== -->
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!Right.Width" SuggestedHeight="566" HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="58" MarginTop="140" Sprite="BlankWhiteSquare_9" Color="#120E0BFF" AlphaFactor="0.72">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="220" SuggestedHeight="28" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="20" MarginTop="16" Brush.FontSize="20" Brush.TextVerticalAlignment="Center" Brush.FontColor="#EBD5A3FF" Text="可用雇佣兵" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="180" SuggestedHeight="24" HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="20" MarginTop="18" Brush.FontSize="12" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Brush.FontColor="#9A8767FF" Text="点击加入 / 再点移除" />
+
+                <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="28" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="20" MarginTop="52" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                  <Children>
+                    <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="70" MarginRight="6" Command.Click="ExecuteFilterAll" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="12" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@FilterAllText" /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="94" MarginRight="6" Command.Click="ExecuteFilterCustom" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="12" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@FilterCustomText" /></Children>
+                    </ButtonWidget>
+                    <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="108" Command.Click="ExecuteFilterNative" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                      <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="12" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@FilterNativeText" /></Children>
+                    </ButtonWidget>
+                  </Children>
+                </ListPanel>
+
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="18" MarginRight="18" MarginTop="90" MarginBottom="84" Sprite="scrollable_field_9">
+                  <Children>
+                    <ScrollablePanel Id="RightScroll" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginRight="6" ClipRect="RightClipRect" InnerPanel="RightClipRect\RightList" AutoHideScrollBars="true" MouseScrollAxis="Vertical" VerticalScrollbar="..\MSBarR">
+                      <Children>
+                        <Widget Id="RightClipRect" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ClipContents="true" MarginLeft="8" MarginRight="8" MarginTop="6" MarginBottom="6">
+                          <Children>
+                            <NavigatableListPanel Id="RightList" DataSource="{PoolRows}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                              <ItemTemplate>
+                                <ButtonWidget DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="46" MarginTop="2" MarginBottom="2" Brush="WorkshopMod.Row" IsSelected="@IsSelected" Command.Click="ExecuteSelect">
+                                  <Children>
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="26" HorizontalAlignment="Left" VerticalAlignment="Center" MarginLeft="12" Brush.FontSize="15" Brush.TextVerticalAlignment="Center" Brush.FontColor="#EAD5A8FF" Text="@NameText" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="108" SuggestedHeight="22" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="40" Brush.FontSize="12" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Brush.FontColor="#B7A27EFF" Text="@TierText" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="26" SuggestedHeight="26" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="10" Brush.FontSize="17" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F4DFA6FF" Text="@CheckText" />
+                                  </Children>
+                                </ButtonWidget>
+                              </ItemTemplate>
+                            </NavigatableListPanel>
+                          </Children>
+                        </Widget>
+                      </Children>
+                    </ScrollablePanel>
+                    <ScrollbarWidget Id="MSBarR" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="6" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="4" MarginTop="8" MarginBottom="8" AlignmentAxis="Vertical" Handle="MSBarRHandle">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="3" HorizontalAlignment="Center" Sprite="BlankWhiteSquare_9" AlphaFactor="0.2" Color="#5a4033FF" />
+                        <ImageWidget Id="MSBarRHandle" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="10" HorizontalAlignment="Center" Brush="FaceGen.Scrollbar.Handle" />
+                      </Children>
+                    </ScrollbarWidget>
+                  </Children>
+                </Widget>
+
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="374" SuggestedHeight="36" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="20" MarginBottom="14" Brush.FontSize="12" Brush.TextVerticalAlignment="Center" Brush.FontColor="#8F7D60FF" Text="@RightHintText" />
+              </Children>
+            </Widget>
+
+            <!-- 底栏 -->
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="2" VerticalAlignment="Bottom" MarginBottom="74" MarginLeft="58" MarginRight="58" Sprite="BlankWhiteSquare_9" Color="#8F6A33FF" AlphaFactor="0.55" />
+            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="740" SuggestedHeight="28" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="58" MarginBottom="22" Brush.FontSize="13" Brush.TextVerticalAlignment="Center" Brush.FontColor="#9A8767FF" Text="@HintText" />
+            <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="36" HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="58" MarginBottom="16" StackLayout.LayoutMethod="HorizontalLeftToRight">
+              <Children>
+                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="140" MarginRight="8" Command.Click="ExecuteDismissCaravan" IsEnabled="@DismissEnabled" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="15" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#E8B7A0FF" Text="解散当前商队" /></Children>
+                </ButtonWidget>
+                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="104" MarginRight="8" Command.Click="ExecuteResetWeights" Brush="WorkshopMod.Button" UpdateChildrenStates="true">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="15" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#EAD5A8FF" Text="恢复默认" /></Children>
+                </ButtonWidget>
+                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="104" Command.Click="ExecuteClose" Brush="WorkshopMod.ButtonPrimary" UpdateChildrenStates="true">
+                  <Children><TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush.FontSize="15" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.FontColor="#F7E7C1FF" Text="关闭" /></Children>
+                </ButtonWidget>
+              </Children>
+            </ListPanel>
+          </Children>
+        </Widget>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

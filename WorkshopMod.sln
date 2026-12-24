@@ -1,0 +1,51 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.3.15", "Projects\WorkshopMod_v1.3.15.csproj", "{9AF7E052-8F45-4E0A-BCFB-1CDFDD6788DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.5.7", "Projects\WorkshopMod_v1.5.7.csproj", "{2CE8384B-719A-4C28-9807-E601AF400E96}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.4.5", "Projects\WorkshopMod_v1.4.5.csproj", "{C15B6EE0-9B44-4BAF-B3EB-977E80D8FAF2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.4.6", "Projects\WorkshopMod_v1.4.6.csproj", "{4C0D81EC-D47C-470A-A726-1D3B18916792}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.4.7", "Projects\WorkshopMod_v1.4.7.csproj", "{85228EC4-AEED-476F-BC5E-BCA24DBEED12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkshopMod_v1.4.8", "Projects\WorkshopMod_v1.4.8.csproj", "{399CEC10-FE92-4CCC-8404-E3C4829C3647}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9AF7E052-8F45-4E0A-BCFB-1CDFDD6788DB}.Debug|x64.ActiveCfg = Debug|x64
+		{9AF7E052-8F45-4E0A-BCFB-1CDFDD6788DB}.Debug|x64.Build.0 = Debug|x64
+		{9AF7E052-8F45-4E0A-BCFB-1CDFDD6788DB}.Release|x64.ActiveCfg = Release|x64
+		{9AF7E052-8F45-4E0A-BCFB-1CDFDD6788DB}.Release|x64.Build.0 = Release|x64
+		{C15B6EE0-9B44-4BAF-B3EB-977E80D8FAF2}.Debug|x64.ActiveCfg = Debug|x64
+		{C15B6EE0-9B44-4BAF-B3EB-977E80D8FAF2}.Debug|x64.Build.0 = Debug|x64
+		{C15B6EE0-9B44-4BAF-B3EB-977E80D8FAF2}.Release|x64.ActiveCfg = Release|x64
+		{C15B6EE0-9B44-4BAF-B3EB-977E80D8FAF2}.Release|x64.Build.0 = Release|x64
+		{4C0D81EC-D47C-470A-A726-1D3B18916792}.Debug|x64.ActiveCfg = Debug|x64
+		{4C0D81EC-D47C-470A-A726-1D3B18916792}.Debug|x64.Build.0 = Debug|x64
+		{4C0D81EC-D47C-470A-A726-1D3B18916792}.Release|x64.ActiveCfg = Release|x64
+		{4C0D81EC-D47C-470A-A726-1D3B18916792}.Release|x64.Build.0 = Release|x64
+		{85228EC4-AEED-476F-BC5E-BCA24DBEED12}.Debug|x64.ActiveCfg = Debug|x64
+		{85228EC4-AEED-476F-BC5E-BCA24DBEED12}.Debug|x64.Build.0 = Debug|x64
+		{85228EC4-AEED-476F-BC5E-BCA24DBEED12}.Release|x64.ActiveCfg = Release|x64
+		{85228EC4-AEED-476F-BC5E-BCA24DBEED12}.Release|x64.Build.0 = Release|x64
+		{399CEC10-FE92-4CCC-8404-E3C4829C3647}.Debug|x64.ActiveCfg = Debug|x64
+		{399CEC10-FE92-4CCC-8404-E3C4829C3647}.Debug|x64.Build.0 = Debug|x64
+		{399CEC10-FE92-4CCC-8404-E3C4829C3647}.Release|x64.ActiveCfg = Release|x64
+		{399CEC10-FE92-4CCC-8404-E3C4829C3647}.Release|x64.Build.0 = Release|x64
+		{2CE8384B-719A-4C28-9807-E601AF400E96}.Debug|x64.ActiveCfg = Debug|x64
+		{2CE8384B-719A-4C28-9807-E601AF400E96}.Debug|x64.Build.0 = Debug|x64
+		{2CE8384B-719A-4C28-9807-E601AF400E96}.Release|x64.ActiveCfg = Release|x64
+		{2CE8384B-719A-4C28-9807-E601AF400E96}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

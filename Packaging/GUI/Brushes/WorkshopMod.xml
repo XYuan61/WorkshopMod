@@ -1,0 +1,73 @@
+﻿<Brushes>
+  <!-- ============================================================================
+       WorkshopMod 自备的「升级工坊」按钮底板 Brush
+       · 图标 = mod 自己的 GUI\SpriteParts\WorkshopMod\upgrade_button.png
+         （引擎会把 GUI\SpriteParts\<分类>\<名字>.png 自动登记成 Sprite <分类>\<名字>，零 XML；
+           实证见 内部经验记录 §十一）
+       · 结构照抄原生 Modules\SandBox\GUI\Brushes\Clan.xml 的 SPClan.Income.ManageWorkshopIcon
+       · 四态必须齐全：缺 Disabled 的 Brush 一置灰就「整块不渲染且点不到」（内部经验记录 §七）
+       · 额外补一个 Selected：免得状态落到不存在的样式名上（内部经验记录 §六 的坑）
+       · 换图只需替换同名 PNG，不用重新编译
+       ============================================================================ -->
+  <Brush Name="WorkshopMod.UpgradeButton">
+    <Layers>
+      <!-- ⚠️ 刻意【不指向任何 Sprite】：本 Brush 现在只负责**四态明暗**（供 TextureProvider 的控件取色），
+           画图交给 provider ⇒ 图层不带 Sprite 就不会再画出"空纹理黑块" -->
+      <BrushLayer Name="Default" IsHidden="true" />
+    </Layers>
+    <Styles>
+      <Style Name="Default">
+        <BrushLayer Name="Default" IsHidden="false" />
+      </Style>
+      <Style Name="Hovered">
+        <BrushLayer Name="Default" ColorFactor="1.25" IsHidden="false" />
+      </Style>
+      <Style Name="Pressed">
+        <BrushLayer Name="Default" ColorFactor="0.8" IsHidden="false" />
+      </Style>
+      <Style Name="Disabled">
+        <BrushLayer Name="Default" ColorFactor="0.6" IsHidden="false" />
+      </Style>
+      <Style Name="Selected">
+        <BrushLayer Name="Default" IsHidden="false" />
+      </Style>
+    </Styles>
+    <SoundProperties>
+      <EventSounds>
+        <!-- 沿用原生升级按钮的点击音效（只是事件名，不是资源文件） -->
+        <EventSound EventName="Click" Audio="party/upgrade" />
+      </EventSounds>
+    </SoundProperties>
+  </Brush>
+  <!-- 2026-12-16 配置面板向量风平涂 Brush：BlankWhiteSquare_9 + 深棕，四态+Selected 齐全 -->
+  <Brush Name="WorkshopMod.Row">
+    <Layers><BrushLayer Name="Default" Sprite="BlankWhiteSquare_9" Color="#1B1510FF" AlphaFactor="0.92" /></Layers>
+    <Styles>
+      <Style Name="Default"><BrushLayer Name="Default" /></Style>
+      <Style Name="Hovered"><BrushLayer Name="Default" ColorFactor="1.25" /></Style>
+      <Style Name="Pressed"><BrushLayer Name="Default" ColorFactor="0.85" /></Style>
+      <Style Name="Disabled"><BrushLayer Name="Default" ColorFactor="0.7" AlphaFactor="0.5" /></Style>
+      <Style Name="Selected"><BrushLayer Name="Default" ColorFactor="1.75" /></Style>
+    </Styles>
+  </Brush>
+  <Brush Name="WorkshopMod.Button">
+    <Layers><BrushLayer Name="Default" Sprite="BlankWhiteSquare_9" Color="#2C2218FF" AlphaFactor="1.0" /></Layers>
+    <Styles>
+      <Style Name="Default"><BrushLayer Name="Default" /></Style>
+      <Style Name="Hovered"><BrushLayer Name="Default" ColorFactor="1.35" /></Style>
+      <Style Name="Pressed"><BrushLayer Name="Default" ColorFactor="0.8" /></Style>
+      <Style Name="Disabled"><BrushLayer Name="Default" ColorFactor="0.65" AlphaFactor="0.5" /></Style>
+      <Style Name="Selected"><BrushLayer Name="Default" ColorFactor="1.7" /></Style>
+    </Styles>
+  </Brush>
+  <Brush Name="WorkshopMod.ButtonPrimary">
+    <Layers><BrushLayer Name="Default" Sprite="BlankWhiteSquare_9" Color="#4A3520FF" AlphaFactor="1.0" /></Layers>
+    <Styles>
+      <Style Name="Default"><BrushLayer Name="Default" /></Style>
+      <Style Name="Hovered"><BrushLayer Name="Default" ColorFactor="1.35" /></Style>
+      <Style Name="Pressed"><BrushLayer Name="Default" ColorFactor="0.8" /></Style>
+      <Style Name="Disabled"><BrushLayer Name="Default" ColorFactor="0.65" AlphaFactor="0.5" /></Style>
+      <Style Name="Selected"><BrushLayer Name="Default" ColorFactor="1.7" /></Style>
+    </Styles>
+  </Brush>
+</Brushes>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+	<Name value="WorkshopMod"/>
+	<Id value="WorkshopMod"/>
+	<Version value="v1.1.1"/>
+	<SingleplayerModule value="true"/>
+	<MultiplayerModule value="false"/>
+	<DependedModules>
+		<DependedModule Id="Bannerlord.Harmony"/>
+		<DependedModule Id="Bannerlord.ButterLib"/>
+		<DependedModule Id="Bannerlord.UIExtenderEx"/>
+		<DependedModule Id="Bannerlord.MBOptionScreen"/>
+		<DependedModule Id="Native"/>
+		<DependedModule Id="SandBoxCore"/>
+		<DependedModule Id="Sandbox"/>
+		<DependedModule Id="StoryMode"/>
+	</DependedModules>
+	<SubModules>
+		<!-- 一包多版本：这里挂的是**加载器**，不是本 mod 的 dll。
+		     加载器按 Tag「LoaderFilter」找同目录的 WorkshopMod.v*.dll，
+		     再按各 dll 的 AssemblyMetadata("GameVersion") 挑出与当前游戏版本匹配的那个。 -->
+		<SubModule>
+			<Name value="Bannerlord Module Loader" />
+			<DLLName value="Bannerlord.ModuleLoader.Workshop.dll" />
+			<SubModuleClassType value="Bannerlord.ModuleLoader.SubModule" />
+			<Tags>
+				<Tag key="LoaderFilter" value="WorkshopMod.v*.dll" />
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+	</SubModules>
+		<Xmls>
+		<XmlNode>
+			<XmlName id="NPCCharacters" path="spnpccharacters"/>
+			<IncludedGameTypes>
+				<GameType value="Campaign"/>
+				<GameType value="CampaignStoryMode"/>
+			</IncludedGameTypes>
+		</XmlNode>
+	</Xmls>
+</Module>
